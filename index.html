@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Script School — Modern Screenwriting & Film Education</title>
+  <!-- Google Fonts + Simple CSS Reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #111111;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* minimal modern design */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-subhead {
+      font-size: 1.2rem;
+      color: #4b4b4b;
+      max-width: 720px;
+      margin-bottom: 48px;
+      font-weight: 400;
+    }
+
+    /* hero */
+    .hero {
+      padding: 100px 0 80px;
+      background: #fefefe;
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      line-height: 1.2;
+      max-width: 900px;
+      margin-bottom: 24px;
+    }
+
+    .hero .tagline {
+      font-size: 1.3rem;
+      color: #2c2c2c;
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #111;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      border: 1px solid #111;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #111;
+      border: 1px solid #ddd;
+    }
+
+    .btn-outline:hover {
+      background: #f5f5f5;
+      border-color: #aaa;
+    }
+
+    .btn:hover {
+      background: #333;
+      border-color: #333;
+      transform: translateY(-2px);
+    }
+
+    /* resource grid / links */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .link-card {
+      background: #fafafa;
+      border-radius: 24px;
+      padding: 20px;
+      transition: 0.2s;
+      border: 1px solid #efefef;
+    }
+
+    .link-card a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1rem;
+    }
+
+    .link-card span {
+      font-size: 1.2rem;
+      opacity: 0.6;
+    }
+
+    .link-card:hover {
+      background: #ffffff;
+      border-color: #e0e0e0;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+    }
+
+    .category-title {
+      font-size: 1.5rem;
+      margin: 48px 0 20px 0;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    /* course cards */
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    .course-card {
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid #ececec;
+      transition: all 0.25s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      border-color: #d4d4d4;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 24px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: #e05a2a;
+      background: #fff0ea;
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    .course-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .details {
+      color: #4a4a4a;
+      font-size: 0.9rem;
+      margin: 12px 0;
+      border-top: 1px solid #f0f0f0;
+      padding-top: 12px;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1.6rem;
+      margin: 16px 0 12px;
+      color: #000;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #111;
+      text-decoration: none;
+      margin-top: 8px;
+      border-bottom: 1.5px solid transparent;
+      transition: 0.2s;
+    }
+
+    .card-link:hover {
+      border-bottom-color: #111;
+    }
+
+    /* article style */
+    .article-body {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .article-body h3 {
+      font-size: 1.8rem;
+      margin: 1.8rem 0 1rem;
+    }
+
+    .article-body p {
+      margin-bottom: 1.25rem;
+      color: #2d2d2d;
+      font-size: 1.05rem;
+    }
+
+    .article-body blockquote {
+      border-left: 4px solid #e05a2a;
+      background: #faf8f6;
+      padding: 1.2rem 1.8rem;
+      margin: 1.8rem 0;
+      font-style: normal;
+      font-weight: 500;
+      border-radius: 20px;
+    }
+
+    /* contact area */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      margin-top: 32px;
+    }
+
+    .contact-info {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .contact-info p {
+      margin: 16px 0;
+      font-size: 1rem;
+    }
+
+    .map-wrapper {
+      flex: 1.5;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #efefef;
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 320px;
+      display: block;
+    }
+
+    .social-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1a1a1a;
+      margin-right: 28px;
+      border-bottom: 1px dotted #ccc;
+    }
+
+    footer {
+      padding: 48px 0 64px;
+      background: #fbfbfb;
+      border-top: 1px solid #eee;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin: 24px 0 20px;
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        padding: 0 24px;
+      }
+      section {
+        padding: 56px 0;
+      }
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<main>
+  <!-- Hero Section with main website links -->
+  <div class="hero">
+    <div class="container">
+      <h1>Script School<br>Write. Produce. Elevate.</h1>
+      <div class="tagline">Master the craft of screenwriting & filmmaking with structured mentorship, professional feedback, and industry-ready skills.</div>
+      <div class="btn-group">
+        <a href="https://scriptschool.org/" class="btn">Home →</a>
+        <a href="https://scriptschool.org/courses/" class="btn btn-outline">All Courses →</a>
+        <a href="https://scriptschool.org/private-consultations/" class="btn btn-outline">Private Consultations →</a>
+        <a href="https://scriptschool.org/youth-programs/" class="btn btn-outline">Youth Programs →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK LINKS (all major website urls, organized) -->
+  <div class="container">
+    <div class="category-title">📌 Essential Pages</div>
+    <div class="links-grid">
+      <div class="link-card"><a href="https://scriptschool.org/">Home <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/courses/">Courses <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/private-consultations/">Private Consultations <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/youth-programs/">Youth Programs <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/about-us/">About Us <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/blog/">Blog <span>→</span></a></div>
+    </div>
+
+    <div class="category-title">🎬 Screenwriting & Production Training</div>
+    <div class="links-grid">
+      <div class="link-card"><a href="https://scriptschool.org/courses/">Screenwriting 101 <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/courses/tv-pilot-lab/">TV Pilot Lab <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/courses/horror-movie-screenplay-writing/">Horror Movie Screenplay Writing <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/courses/">Feature Film Writing <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/courses/">Write Your Feature <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/courses/">Pitching & Packaging <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/courses/">How to Raise Money for Your First Movie <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/courses/">Casting Director Workshop <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/courses/">Getting Your Script Made Masterclass <span>→</span></a></div>
+    </div>
+
+    <div class="category-title">🎭 Mentorship & Youth Programs</div>
+    <div class="links-grid">
+      <div class="link-card"><a href="https://scriptschool.org/private-consultations/">Private Script Consultation <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/about-us/">Screenplay Mentorship <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/about-us/">Filmmaking Mentorship <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/private-consultations/">Creative Coaching <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/youth-programs/">Youth Filmmaking Programs <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/courses/">Beginner Screenwriting <span>→</span></a></div>
+    </div>
+
+    <div class="category-title">✍️ Blog / Resources</div>
+    <div class="links-grid">
+      <div class="link-card"><a href="https://scriptschool.org/are-screenwriters-in-high-demand/">Are Screenwriters in High Demand? <span>→</span></a></div>
+      <div class="link-card"><a href="https://scriptschool.org/what-are-the-3-cs-of-screenwriting/">What Are the 3 C’s of Screenwriting? <span>→</span></a></div>
+    </div>
+  </div>
+
+  <!-- COURSE CARDS section (3 featured cards) -->
+  <section>
+    <div class="container">
+      <h2>Upcoming Courses</h2>
+      <div class="section-subhead">Small cohorts, peer learning, and hands-on mentorship. Reserve your spot.</div>
+      <div class="cards-row">
+        <!-- Card 1: Screenwriting 101 -->
+        <div class="course-card">
+          <img class="card-img" src="https://scriptschool.org/wp-content/uploads/2025/08/pexels-ron-lach-8085942-1024x683.jpg" alt="Screenwriting 101 class" loading="lazy">
+          <div class="card-content">
+            <div class="badge">Starts February 1st</div>
+            <h3>Screenwriting 101</h3>
+            <div class="details">Weekly Course (3 hours every Saturday) · Max eight students · peer to peer learning<br>Sundays at 9am – 12pm CST</div>
+            <div class="price">$99</div>
+            <a href="https://scriptschool.org/courses/screenwriting-101/" class="card-link">View Course →</a>
+          </div>
+        </div>
+        <!-- Card 2: Acting Class -->
+        <div class="course-card">
+          <img class="card-img" src="https://scriptschool.org/wp-content/uploads/2026/01/pexels-cottonbro-6877431-1024x683.jpg" alt="Acting Class" loading="lazy">
+          <div class="card-content">
+            <div class="badge">Starts January 31st</div>
+            <h3>Acting Class</h3>
+            <div class="details">Four-week Weekly Course (12 hours total) · Max eight students · peer to peer learning<br>Sundays at 4pm – 6pm PST</div>
+            <div class="price">$99</div>
+            <a href="https://scriptschool.org/courses/acting-class/" class="card-link">View Course →</a>
+          </div>
+        </div>
+        <!-- Card 3: Horror Screenplay Writing -->
+        <div class="course-card">
+          <img class="card-img" src="https://scriptschool.org/wp-content/uploads/2025/08/pexels-cottonbro-5435459-1024x683.jpg" alt="Horror Screenplay Writing" loading="lazy">
+          <div class="card-content">
+            <div class="badge">Starts January 28th</div>
+            <h3>Horror Screenplay Writing</h3>
+            <div class="details">Three-week Weekly Course (9 hours total) · Max eight students · peer to peer learning<br>Wednesdays at 6pm – 8pm PST</div>
+            <div class="price">$299</div>
+            <a href="https://scriptschool.org/courses/horror-movie-screenplay-writing/" class="card-link">View Course →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL ARTICLE SECTION (provided content) -->
+  <section style="background-color: #fefcf9;">
+    <div class="container article-body">
+      <h2>The Hidden Difference Between Amateur and Professional Screenwriters: It’s Not Talent</h2>
+      <p>If you ask aspiring screenwriters what separates successful writers from everyone else, most will give the same answer: <strong>Talent</strong>. But after years of studying successful screenwriters, working writers, and produced filmmakers, one truth becomes clear: the biggest difference between amateur and professional screenwriters isn’t talent. <strong>It’s process.</strong></p>
+      <p>Professional writers have systems. They understand story structure. They know how to develop characters, revise effectively, and transform rough ideas into compelling screenplays. Amateur writers often rely on inspiration alone. And inspiration, while powerful, isn't enough to carry a screenplay from concept to completion.</p>
+      <p>That’s why structured screenwriting education has become one of the fastest ways for aspiring writers to accelerate their growth and build scripts that meet industry expectations. At <a href="https://scriptschool.org/">Script School</a>, writers learn not only how to write better stories but how to develop the professional habits and storytelling skills that help scripts move from first draft to production-ready material.</p>
+      
+      <h3>Why Talent Alone Rarely Leads to a Great Screenplay</h3>
+      <p>Many aspiring writers start with strong ideas. They have imaginative worlds, fascinating characters, and stories they’re passionate about telling. Yet many of those scripts never reach completion. Because screenwriting is a technical discipline as much as it is a creative one. Common challenges include: stories that lose momentum halfway through, characters who lack clear goals, dialogue that feels unnatural, and difficulty finishing drafts.</p>
+      
+      <h3>Professional Writers Learn Structure First</h3>
+      <p>Every successful screenplay has an underlying framework. Professional screenwriters understand story architecture, character transformation, narrative momentum, and conflict escalation. These aren't skills that most writers naturally discover on their own — they're learned. <a href="https://scriptschool.org/courses/">Script School Courses</a> are specifically designed to help writers develop essential storytelling abilities through guided instruction.</p>
+      
+      <h3>Building Strong Foundations With Screenwriting 101</h3>
+      <p>Every successful writing career begins with understanding the fundamentals. Students learn three-act structure, story beats, character development, dialogue techniques, and visual storytelling. This foundational knowledge gives writers the confidence to move beyond inspiration and begin creating scripts with purpose.</p>
+      
+      <h3>Why Television Writing Requires Specialized Training</h3>
+      <p>Unlike feature films, TV pilots must establish an entire world while leaving enough story potential. The <a href="https://scriptschool.org/courses/tv-pilot-lab/">TV Pilot Lab</a> helps writers understand pilot structure, character ensembles, episodic storytelling, and season arcs. As streaming services expand demand, these skills become essential.</p>
+      
+      <h3>Mastering Genre-Specific Storytelling</h3>
+      <p>Every genre speaks a different language. Horror creates suspense through pacing, drama relies on emotional journeys, thriller depends on escalating stakes. Programs like <a href="https://scriptschool.org/courses/horror-movie-screenplay-writing/">Horror Movie Screenplay Writing</a> help writers master techniques that satisfy audience expectations while developing authentic creative voice.</p>
+      
+      <h3>Why Feedback Is the Most Underrated Tool in Screenwriting</h3>
+      <p>Professional writers constantly receive feedback from producers, directors, and fellow writers. This is why mentorship plays a critical role at Script School. Students benefit from experienced instructors who understand both creative and professional sides. Mentorship helps strengthen weak story elements, improve pacing, and build stronger rewrites. Being part of a writing community creates accountability and leads to major breakthroughs.</p>
+      
+      <blockquote>“The biggest change wasn't just learning structure—it was having experienced mentors show me how professionals actually approach story development.” — Script School Student</blockquote>
+      
+      <h3>Turning Passion Into Professional-Level Storytelling</h3>
+      <p>The writers who succeed are those who commit to mastering the craft rather than relying solely on inspiration. Structured education accelerates that process by providing clear learning pathways, professional mentorship, practical feedback, and proven storytelling techniques. At Script School, students gain access to an environment designed to help them create scripts that stand out.</p>
+      
+      <p><strong>Ready to Write Like a Professional?</strong> Whether you're finishing your first screenplay or developing a television pilot, the right training can dramatically accelerate your progress. Explore the complete collection of <a href="https://scriptschool.org/courses/">Screenwriting Courses</a> and discover programs tailored to every stage of your journey. Because the real difference between an amateur and a professional isn't talent — it's having the skills, structure, and guidance to turn great ideas into great scripts.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION + EMBEDDED MAP -->
+  <section>
+    <div class="container">
+      <h2>Let’s connect</h2>
+      <div class="section-subhead">Have questions about courses, mentorship, or upcoming labs? Reach out — we'd love to hear from you.</div>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <p>📍 <strong>Script School</strong><br>Austin, Texas & Online Worldwide</p>
+          <p>✉️ <a href="mailto:hello@scriptschool.org" style="color:#111; text-decoration:none; border-bottom:1px solid #ccc">hello@scriptschool.org</a></p>
+          <p>📞 +1 (512) 123-4567 (consultations)</p>
+          <p>🎓 Follow us for industry insights & updates</p>
+          <div class="social-links" style="margin-top: 20px;">
+            <a href="https://www.facebook.com/scriptschoolUS" target="_blank">Facebook ↗</a>
+            <a href="https://www.instagram.com/script_school" target="_blank">Instagram ↗</a>
+            <a href="https://x.com/script_school" target="_blank">X (Twitter) ↗</a>
+          </div>
+        </div>
+        <div class="map-wrapper">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13773.321545718049!2d-97.754955!3d30.341559000000004!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bf2835640855%3A0xaa6dfd5f7f6ebc04!2sScript%20School!5e0!3m2!1sen!2sbd!4v1780220467395!5m2!1sen!2sbd" width="600" height="450" style="border:0; width:100%; height:100%; min-height: 280px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div style="font-weight:500; font-size:1.2rem;">Script School</div>
+    <div class="footer-links">
+      <a href="https://scriptschool.org/">Home</a>
+      <a href="https://scriptschool.org/courses/">Courses</a>
+      <a href="https://scriptschool.org/private-consultations/">Consultations</a>
+      <a href="https://scriptschool.org/youth-programs/">Youth</a>
+      <a href="https://scriptschool.org/about-us/">About</a>
+      <a href="https://scriptschool.org/blog/">Blog</a>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.facebook.com/scriptschoolUS" target="_blank">Facebook</a>
+      <a href="https://www.instagram.com/script_school" target="_blank">Instagram</a>
+      <a href="https://x.com/script_school" target="_blank">X</a>
+    </div>
+    <p style="margin-top: 30px; font-size:0.85rem; color:#6c6c6c;">© 2026 Script School — Screenwriting & Film Industry Training. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
